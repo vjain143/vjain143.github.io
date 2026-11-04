@@ -1,0 +1,14 @@
+# Never commit private leadership material or working artefacts
+leadership/
+people/
+hiring/
+handoff/
+brief/
+status/
+incidents/
+
+# Local / OS
+.DS_Store
+*.swp
+.env
+.env.*
