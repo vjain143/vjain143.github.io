@@ -3,6 +3,7 @@
 Portfolio homepage:
 - [Home](index.html)
 - [Kubernetes Components POC](components.html)
+- [Mermaid + Icon Library](icons/index.html)
 - [Medium Articles](medium.html)
 
 Featured GitHub project:
