@@ -2,7 +2,7 @@
 
 Vivek Jain · December 2026
 
-A ready-to-use set of Microsoft 365 Copilot Notebooks for four roles — Lead Engineer, Product Owner, Product Lead and Engineer — with the references to add, notebook instructions to paste in, and reusable prompts, plus a daily and weekly rhythm across Outlook, Teams, Excel, Word, Loop and PowerPoint.
+A ready-to-use set of Microsoft 365 Copilot Notebooks for four roles — Lead Engineer, Product Owner, Product Lead and Engineer — with the references to add, notebook instructions to paste in, and reusable prompts, Outlook and Teams automation including a Tuesday/Thursday 4pm status, plus a daily and weekly rhythm across Outlook, Teams, Excel, Word, Loop and PowerPoint.
 
 ## Contents
 
@@ -12,6 +12,8 @@ A ready-to-use set of Microsoft 365 Copilot Notebooks for four roles — Lead En
 - [Product Lead notebooks](#product-lead-notebooks)
 - [Engineer notebooks](#engineer-notebooks)
 - [Daily and weekly rhythm across M365 apps](#daily-and-weekly-rhythm-across-m365-apps)
+- [Outlook and Teams automation](#outlook-and-teams-automation)
+- [Tuesday and Thursday 4pm status](#tuesday-and-thursday-4pm-status)
 - [Tips, limits and governance](#tips-limits-and-governance)
 - [Sources](#sources)
 
@@ -230,6 +232,68 @@ About 15 minutes a day keeps every notebook current: feed it from the app where 
 - **Copilot in Excel:** analyse exports before adding them; the notebook then reasons over clean data.
 - **Audio Overview:** turn any notebook into a short spoken summary for commutes.
 
+## Outlook and Teams automation
+
+Three layers cover most email and chat automation: scheduled Copilot prompts for recurring digests, Workflows/Power Automate for event-driven actions, and Copilot in Outlook and Teams for on-demand help.
+
+### 1. Scheduled Copilot prompts (no code)
+
+Run a prompt once in Copilot Chat (Outlook, Teams or m365.cloud.microsoft), hover over it and select **Schedule this prompt**. Manage them under Settings → Scheduled tasks (Task Hub).
+
+| When | Prompt |
+| --- | --- |
+| Daily, 08:30 | Summarise unread email and Teams mentions from the last 24h. List what needs my reply, ranked by urgency. |
+| Monday, 08:00 | List commitments I made in email or Teams last week that are still open. |
+| Before 1:1s | Prep my 1:1 with [name]: our recent threads, open actions, blockers. |
+| Friday, 16:00 | Summarise this week's decisions from email, chats and meeting recaps, with owners. |
+
+### 2. Workflows / Power Automate (event-driven)
+
+- Email from a key stakeholder or flagged urgent → post a Copilot summary to your Teams chat.
+- Email containing "action required" → create a Planner task with a due date.
+- Incident email from alerting → post to the on-call Teams channel.
+- Weekly Teams channel digest → email to stakeholders.
+- Use the Teams Workflows template library for weekly project summaries.
+
+### 3. Copilot in Outlook and Teams (on demand)
+
+- **Outlook:** summarise long threads, Draft with Copilot for replies, turn threads into actions.
+- **Teams:** meeting recaps with action items, "what did I miss since Tuesday?" on busy channels, drafting replies.
+
+## Tuesday and Thursday 4pm status
+
+Two scheduled prompts at 15:00 on Tuesday and Thursday give a draft an hour before each 4pm deadline, leaving time to review and send.
+
+**Setup, once**
+
+1. Open Copilot Chat in Outlook, Teams or m365.cloud.microsoft.
+2. Paste the Tuesday prompt and run it once.
+3. Hover over the prompt → **Schedule this prompt** → weekly, Tuesday, 15:00.
+4. Repeat with the Thursday prompt → Thursday, 15:00.
+5. Manage both under Settings → Scheduled tasks (Task Hub).
+
+**Tuesday prompt**
+
+> Draft my status update covering Thursday 4pm to now. Use my email, Teams chats and channels, meeting recaps and files from [project/team names]. Format:
+> 1. **Headline:** one line with overall RAG (Green/Amber/Red) and why.
+> 2. **Done since last update:** 3–5 bullets.
+> 3. **In progress / this week:** owner and expected date.
+> 4. **Risks & blockers:** impact and help needed.
+> 5. **Decisions or asks:** who must act, by when.
+>
+> Under 200 words, plain English. Flag anything uncertain with [CHECK].
+
+**Thursday prompt:** the same, with the window set to "Tuesday 4pm to now", plus: "Add **Next week:** top 3 priorities, and note anything that slipped from Tuesday's plan."
+
+**Make it sharper**
+
+- Keep sprint and RAID notes in one Loop page or the LE-2 notebook, and add "Use [notebook/Loop page] as the main source" to both prompts.
+- Keep last week's sent status as a reference so tone and structure stay consistent.
+- Always draft → review → send; check every [CHECK] flag before it goes out.
+- Optional: a Power Automate flow at 15:05 that creates an Outlook draft to your distribution list with the Copilot output.
+
+**Guardrails:** scheduled prompts need a Microsoft 365 Copilot licence, and admins control whether they are available. Check your firm's Copilot policy before automating anything that sends email or posts to Teams.
+
 ## Tips, limits and governance
 
 Narrow notebooks with fresh references give the best answers; one giant "everything" notebook gives vague ones.
@@ -247,4 +311,6 @@ Narrow notebooks with fresh references give the best answers; one giant "everyth
 - [How Microsoft Copilot Notebooks works](https://support.microsoft.com/microsoft-365-copilot/how-microsoft-365-copilot-notebooks-works)
 - [Get started with Microsoft Copilot Notebooks](https://support.microsoft.com/topic/0775e693-11c6-4d80-8aba-fcc81a737a06)
 - [Copilot Notebooks: enhancements to support creation, collaboration and learning](https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/copilot-notebooks-enhancements-to-support-creation-collaboration/ba-p/4505360)
+- [Schedule your most used Copilot prompts](https://support.microsoft.com/microsoft-365-copilot/schedule-your-most-used-copilot-prompts)
+- [Get started with Workflows in Microsoft Copilot](https://support.microsoft.com/en-us/topic/8c6aba25-db31-443d-8319-bc79747b280a)
 - [Meet the updated Copilot Notebooks experience](https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/meet-the-updated-copilot-notebooks-experience-your-home-for/ba-p/4501383)
